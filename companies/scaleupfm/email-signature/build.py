@@ -58,6 +58,7 @@ BRAND = "ScaleUp Financial Management"
 # shown at 140x34 so it stays sharp on high-density screens.
 LOGO_URL = "https://www.scaleupfm.com/brand/logos/logo.png"
 LOGO_W, LOGO_H = 140, 34
+WEB_HREF = re.compile(r"""href\s*=\s*["']\s*https?://""", re.IGNORECASE)
 SENDER_DOMAINS = {"scaleupfm.com"}
 
 
@@ -65,10 +66,10 @@ def _load_rules():
     spec = importlib.util.spec_from_file_location("stromy_signature_build", STROMY_BUILDER)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.local_validate, mod.PLACEHOLDER
+    return mod.local_validate, mod.PLACEHOLDER, mod.first_touch_link_problems
 
 
-local_validate, PLACEHOLDER = _load_rules()
+local_validate, PLACEHOLDER, first_touch_link_problems = _load_rules()  # one copy of the D32 rule
 
 
 def _link(href: str, label: str) -> str:
@@ -76,8 +77,13 @@ def _link(href: str, label: str) -> str:
             f'target="_blank">{html.escape(label)}</a>')
 
 
-def render(person: dict) -> tuple[str, str]:
-    """Return (signature_html, signature_text) for one person."""
+def render(person: dict, first_touch: bool = False) -> tuple[str, str]:
+    """Return (signature_html, signature_text) for one person.
+
+    ``first_touch`` (D32, 2026-11-28): the cold first email drops LinkedIn and links the website's
+    final URL once; the full signature serves touch 2+ and manual mail. A person with ``no_logo``
+    (an outreach-domain sender, 641 rule 7) carries no hosted image at all.
+    """
     name, title = person["name"], person.get("title") or ""
     rows, text = [], [name]
     if title:
@@ -95,13 +101,18 @@ def render(person: dict) -> tuple[str, str]:
     if person.get("email"):
         row(_link(f"mailto:{person['email']}", person["email"]))
         text.append(person["email"])
-    row(_link(person["website_url"], person["website_label"]))
-    text.append(person["website_url"])
-    if person.get("linkedin"):
+    site_url = (person.get("first_touch_website_url") or person["website_url"]) if first_touch else person["website_url"]
+    site_label = (person.get("first_touch_website_label") or person["website_label"]) if first_touch else person["website_label"]
+    row(_link(site_url, site_label))
+    text.append(site_url)
+    if person.get("linkedin") and not first_touch:
         row(_link(person["linkedin"], "LinkedIn"))
         text.append(f"LinkedIn {person['linkedin']}")
     text.append(TAGLINE)
 
+    logo_row = "" if person.get("no_logo") else (
+        f'<tr><td style="padding:8px 0 0 0;"><img src="{LOGO_URL}" width="{LOGO_W}" height="{LOGO_H}" '
+        f'alt="{BRAND}" border="0" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;"></td></tr>')
     title_row = (f'<tr><td style="font-family:{BODY};font-size:12px;line-height:18px;color:{NAVY};'
                  f'padding:0 0 6px 0;">{html.escape(title)}</td></tr>') if title else ""
     sig = (
@@ -114,8 +125,7 @@ def render(person: dict) -> tuple[str, str]:
         f'{html.escape(name)}</td></tr>'
         f'{title_row}'
         f'{"".join(rows)}'
-        f'<tr><td style="padding:8px 0 0 0;"><img src="{LOGO_URL}" width="{LOGO_W}" height="{LOGO_H}" '
-        f'alt="{BRAND}" border="0" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;"></td></tr>'
+        f'{logo_row}'
         f'<tr><td style="font-family:{BODY};font-size:11px;line-height:16px;font-style:italic;color:{MUTED};'
         f'padding:4px 0 0 0;">{TAGLINE}</td></tr>'
         '</table></td></tr></table>')
@@ -155,6 +165,7 @@ def build() -> dict:
     out = {}
     for p in load_people():
         sig_html, sig_text = render(p)
+        ft_html, ft_text = render(p, first_touch=True)
         reply_html, reply_text = render_reply(p)
         pending = list(p.get("pending_fields", []))
         email = p.get("email") or ""
@@ -166,6 +177,7 @@ def build() -> dict:
             "ready": not pending and not (PLACEHOLDER.search(sig_html) or PLACEHOLDER.search(sig_text)),
             "pending_fields": pending,
             "signature_html": sig_html, "signature_text": sig_text,
+            "signature_html_first_touch": ft_html, "signature_text_first_touch": ft_text,
             "reply_html": reply_html, "reply_text": reply_text,
         }
     return out
@@ -244,6 +256,7 @@ def main() -> int:
     ap.add_argument("--senders-py")
     args = ap.parse_args()
     built = build()
+    people_by_id = {p["sender_id"]: p for p in load_people()}
     authoritative = None
     if args.senders_py:
         spec = importlib.util.spec_from_file_location("signatures", args.senders_py)
@@ -252,14 +265,28 @@ def main() -> int:
         authoritative = mod.validate_signature_html
     problems = []
     for sid, e in built.items():
-        for key in ("signature_html", "reply_html"):
+        for key in ("signature_html", "signature_html_first_touch", "reply_html"):
             try:
                 local_validate(e[key])
                 if authoritative:
                     authoritative(e[key])
             except ValueError as exc:
                 problems.append(f"{sid} {key}: {exc}")
-        if len(e["signature_html"]) > 5000:
+        problems.extend(f"{sid}: first-touch variant: {issue}" for issue in
+                        first_touch_link_problems(e["signature_html_first_touch"], e["signature_text_first_touch"]))
+        # negative control 1: the same rule must reject a first-touch variant that gains LinkedIn and a second link
+        bad_html = e["signature_html_first_touch"] + '<a href="https://www.linkedin.com/in/x/">LinkedIn</a>'
+        if not first_touch_link_problems(bad_html, e["signature_text_first_touch"] + "\nhttps://www.linkedin.com/in/x/"):
+            problems.append(f"{sid}: first-touch link check passed a variant with LinkedIn and a second link (the check cannot fail)")
+        # negative control 2: when the full variant carries LinkedIn, the same rule must reject it
+        if "linkedin" in e["signature_html"].lower() and not first_touch_link_problems(e["signature_html"], e["signature_text"]):
+            problems.append(f"{sid}: first-touch link check passed the full variant (the check cannot fail)")
+        if people_by_id[sid].get("no_logo") and "<img" in (e["signature_html"] + e["signature_html_first_touch"]).lower():
+            problems.append(f"{sid}: outreach-domain sender carries a hosted image (641 rule 7)")
+        if people_by_id[sid].get("no_logo"):
+            problems.extend(f"{sid} {key}: outreach-domain sender links the home domain more than once (641 rule 8)"
+                            for key in ("signature_html", "reply_html") if len(WEB_HREF.findall(e[key])) > 1)
+        if len(e["signature_html"]) > 5000 or len(e["signature_html_first_touch"]) > 5000:
             problems.append(f"{sid}: html over 5000 chars (transport-rule limit)")
         if not e["ready"]:
             msg = f"{sid}: confirm {', '.join(e['pending_fields']) or 'unresolved placeholder'}"
