@@ -58,6 +58,7 @@ BRAND = "ScaleUp Financial Management"
 # shown at 140x34 so it stays sharp on high-density screens.
 LOGO_URL = "https://www.scaleupfm.com/brand/logos/logo.png"
 LOGO_W, LOGO_H = 140, 34
+LOGO_ALT = "ScaleUp"  # the wordmark's own text; must fit LOGO_W on one line when images are blocked
 WEB_HREF = re.compile(r"""href\s*=\s*["']\s*https?://""", re.IGNORECASE)
 SENDER_DOMAINS = {"scaleupfm.com"}
 
@@ -110,9 +111,13 @@ def render(person: dict, first_touch: bool = False) -> tuple[str, str]:
         text.append(f"LinkedIn {person['linkedin']}")
     text.append(TAGLINE)
 
+    # Clients that block remote images (Outlook for unknown senders, Proton, Thunderbird) draw the
+    # alt text inside the fixed 140x34 box in their default serif. Style it as the wordmark and keep
+    # it short enough to fit one line: the full brand name wraps and spills out of the box.
     logo_row = "" if person.get("no_logo") else (
         f'<tr><td style="padding:8px 0 0 0;"><img src="{LOGO_URL}" width="{LOGO_W}" height="{LOGO_H}" '
-        f'alt="{BRAND}" border="0" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;"></td></tr>')
+        f'alt="{LOGO_ALT}" border="0" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px;'
+        f'font-family:{HEAD};font-size:20px;line-height:{LOGO_H}px;font-weight:bold;color:{NAVY};"></td></tr>')
     title_row = (f'<tr><td style="font-family:{BODY};font-size:12px;line-height:18px;color:{NAVY};'
                  f'padding:0 0 6px 0;">{html.escape(title)}</td></tr>') if title else ""
     sig = (
