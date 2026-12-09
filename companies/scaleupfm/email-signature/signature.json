@@ -1,0 +1,268 @@
+{
+  "_note": "Brand data for the shared signature generator (scripts/email_signature). Presentation tokens are email-safe literals (the charter's webSafe fallbacks).",
+  "identity": {
+    "name": "ScaleUp",
+    "company": "ScaleUp Financial Management",
+    "tagline": "Start to Scale",
+    "show_role": true
+  },
+  "tokens": {
+    "name": "#0A1F3D",
+    "accent": "#E8A33D",
+    "muted": "#6B7280",
+    "ink": "#0A1F3D",
+    "font_display": "Arial, Helvetica, sans-serif",
+    "font_body": "'Segoe UI', Arial, Helvetica, sans-serif"
+  },
+  "logo": {
+    "url": "https://www.scaleupfm.com/brand/logos/logo.png",
+    "width": 140,
+    "height": 34,
+    "alt": "ScaleUp",
+    "alt_font": "font_display",
+    "alt_size": 20
+  },
+  "sender_domains": [
+    "scaleupfm.com"
+  ],
+  "registry": "../people.json",
+  "pending": {
+    "mailbox": "sender_domain",
+    "resolved_by": {}
+  },
+  "messages": {
+    "warn_suffix": "",
+    "validator_label": "Stromy validator"
+  },
+  "legacy_checks": [
+    "signature_html",
+    "signature_html_first_touch",
+    "reply_html"
+  ],
+  "catalog_keys": [
+    "sender_id",
+    "name",
+    "mailbox_role",
+    "mailbox",
+    "aliases",
+    "ready",
+    "pending_fields",
+    "signature_html",
+    "signature_text",
+    "signature_html_first_touch",
+    "signature_text_first_touch",
+    "reply_html",
+    "reply_text"
+  ],
+  "layouts": {
+    "full": {
+      "link": "<a href=\"[[href]]\" style=\"color:[[!t.name]];text-decoration:none;\" target=\"_blank\">[[label]]</a>",
+      "first_touch_variant": true,
+      "html": "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#FFFFFF\" style=\"border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;background-color:#FFFFFF;\"><tr><td width=\"2\" style=\"width:2px;background-color:[[!t.accent]];font-size:0;line-height:0;\">&nbsp;</td><td valign=\"top\" style=\"padding:6px 8px 6px 12px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"font-family:[[!t.font_display]];font-size:16px;line-height:21px;font-weight:bold;color:[[!t.name]];\">[[name]]</td></tr>[[!slot.title]][[!slot.rows]][[!slot.logo]]<tr><td style=\"font-family:[[!t.font_body]];font-size:11px;line-height:16px;font-style:italic;color:[[!t.muted]];padding:4px 0 0 0;\">[[brand.tagline]]</td></tr></table></td></tr></table>",
+      "slots": {
+        "title": {
+          "items": [
+            {
+              "when": "title",
+              "html": "<tr><td style=\"font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.name]];padding:0 0 6px 0;\">[[title]]</td></tr>"
+            }
+          ]
+        },
+        "rows": {
+          "sep": "",
+          "items": [
+            {
+              "when": "phone",
+              "link": {
+                "href": "tel:[[phone_digits]]",
+                "label": "[[phone]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.name]];\">[[!link]]</td></tr>"
+            },
+            {
+              "when": "email",
+              "link": {
+                "href": "mailto:[[email]]",
+                "label": "[[email]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.name]];\">[[!link]]</td></tr>"
+            },
+            {
+              "link": {
+                "href": "[[site_url]]",
+                "label": "[[site_label]]"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.name]];\">[[!link]]</td></tr>"
+            },
+            {
+              "when": [
+                "linkedin",
+                "!first_touch"
+              ],
+              "link": {
+                "href": "[[linkedin]]",
+                "label": "LinkedIn"
+              },
+              "html": "<tr><td style=\"padding:0 0 2px 0;font-family:[[!t.font_body]];font-size:12px;line-height:18px;color:[[!t.name]];\">[[!link]]</td></tr>"
+            }
+          ]
+        },
+        "logo": {
+          "items": [
+            {
+              "when": "!no_logo",
+              "html": "<tr><td style=\"padding:8px 0 0 0;\"><img src=\"[[!logo.url]]\" width=\"[[!logo.width]]\" height=\"[[!logo.height]]\" alt=\"[[logo.alt]]\" border=\"0\" style=\"display:block;border:0;outline:none;width:[[!logo.width]]px;height:[[!logo.height]]px;font-family:[[!t.font_display]];font-size:[[!logo.alt_size]]px;line-height:[[!logo.height]]px;font-weight:bold;color:[[!t.name]];\"></td></tr>"
+            }
+          ]
+        }
+      },
+      "text": {
+        "sep": "\n",
+        "items": [
+          {
+            "text": "[[name]]"
+          },
+          {
+            "when": "title",
+            "text": "[[title]], [[brand.company]]"
+          },
+          {
+            "unless": "title",
+            "text": "[[brand.company]]"
+          },
+          {
+            "when": "phone",
+            "text": "[[phone]]"
+          },
+          {
+            "when": "email",
+            "text": "[[email]]"
+          },
+          {
+            "text": "[[site_url]]"
+          },
+          {
+            "when": [
+              "linkedin",
+              "!first_touch"
+            ],
+            "text": "LinkedIn [[linkedin]]"
+          },
+          {
+            "text": "[[brand.tagline]]"
+          }
+        ]
+      }
+    },
+    "reply": {
+      "link": "<a href=\"[[href]]\" style=\"color:[[!t.name]];text-decoration:none;\" target=\"_blank\">[[label]]</a>",
+      "html": "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#FFFFFF\" style=\"background-color:#FFFFFF;border-collapse:collapse;font-family:[[!t.font_body]];font-size:12px;line-height:19px;\"><tr><td style=\"color:[[!t.name]];font-weight:bold;\">[[name]] &middot; ScaleUp</td></tr><tr><td>[[!slot.links]]</td></tr></table>",
+      "slots": {
+        "links": {
+          "sep": " &middot; ",
+          "items": [
+            {
+              "when": "phone",
+              "link": {
+                "href": "tel:[[phone_digits]]",
+                "label": "[[phone]]"
+              },
+              "html": "[[!link]]"
+            },
+            {
+              "link": {
+                "href": "[[website_url]]",
+                "label": "[[website_label]]"
+              },
+              "html": "[[!link]]"
+            }
+          ]
+        }
+      },
+      "text": {
+        "sep": "\n",
+        "items": [
+          {
+            "text": "[[name]] · ScaleUp"
+          },
+          {
+            "sep": " · ",
+            "items": [
+              {
+                "when": "phone",
+                "text": "[[phone]]"
+              },
+              {
+                "when": "website_label",
+                "text": "[[website_label]]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pages": {
+    "states": {
+      "draft": "Draft: ",
+      "preview_ready": "Ready for installation",
+      "preview_draft": "Draft: confirm "
+    },
+    "preview": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Signature preview</title><style>body{font-family:Arial;margin:12px}.p{padding:8px;margin:0 0 16px;border:1px solid #ccc;max-width:560px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.l{background:#fff}.d{background:#1f1f23;color:#e6e6ea}</style><h3>[[e.name]]</h3><p>[[preview_state]]</p><div class=\"p l\"><p>Full signature</p>[[!e.signature_html]]</div><div class=\"p d\"><p>Full signature on a dark message background</p>[[!e.signature_html]]</div><div class=\"p l\"><p>Reply signature</p>[[!e.reply_html]]</div><pre>[[e.signature_text]]</pre></html>\n",
+    "install": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>[[e.name]] - ScaleUp signature</title><body style=\"margin:0;padding:8px;background:#fff;\">[[!markup]]</body></html>\n",
+    "installs": [
+      {
+        "file": "[[sid]].html",
+        "key": "signature_html"
+      },
+      {
+        "file": "[[sid]]-reply.html",
+        "key": "reply_html"
+      }
+    ],
+    "index_item": "<li><strong>[[e.name]]</strong> ([[mailbox]]): [[state]]<br><a href=\"preview/[[sid]].html\">Preview</a> · <a href=\"install/[[sid]].html\">Copy full signature</a> · <a href=\"install/[[sid]]-reply.html\">Copy reply signature</a></li>",
+    "index": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>ScaleUp email signature</title><body style=\"font-family:Arial;max-width:760px;margin:24px;line-height:1.6\"><h1>Your ScaleUp email signature</h1><ol>[[!items]]</ol><h2>Install (about five minutes)</h2><p>Open <em>Copy full signature</em>, press Cmd+A then Cmd+C (Ctrl+A, Ctrl+C on Windows). Paste it with Cmd+V (Ctrl+V) into the signature box, then do the same with <em>Copy reply signature</em>.</p><ul><li><strong>Outlook on the web</strong> (outlook.office.com): Settings (gear) &rarr; Account &rarr; Signatures (older layout: Mail &rarr; Compose and reply). Add <em>ScaleUp full</em> and <em>ScaleUp reply</em>, pick the full one for new messages and the reply one for replies and forwards, save.</li><li><strong>Outlook on the laptop</strong>: new Outlook (Mac or Windows) uses the same Settings &rarr; Account &rarr; Signatures and syncs with the web. Classic Outlook for Windows: File &rarr; Options &rarr; Mail &rarr; Signatures. Legacy Outlook for Mac: Outlook &rarr; Settings &rarr; Signatures. Choose the ScaleUp account as the one the defaults apply to.</li><li><strong>Outlook on the phone</strong>: Settings &rarr; Signature, pick the ScaleUp account and paste the text version (the phone app keeps its own, simpler signature).</li></ul><p>Then send one mail to yourself and check: the logo shows, there is no attachment icon, and the links open.</p></body></html>\n"
+  },
+  "variants": {
+    "plain": {
+      "level": "plain",
+      "links": "none"
+    },
+    "cold": {
+      "level": "styled",
+      "links": "none"
+    },
+    "warm": {
+      "level": "logo",
+      "links": "none"
+    },
+    "full": {
+      "level": "logo",
+      "links": "full"
+    },
+    "reply": {
+      "level": "reply",
+      "links": "full"
+    }
+  },
+  "signature_policy": {
+    "first_touch": "cold",
+    "follow_up": "cold",
+    "prospect_reply": "warm",
+    "home_reply": "warm",
+    "manual": "full",
+    "manual_reply": "reply"
+  },
+  "activation": {
+    "campaigns": {}
+  },
+  "templates": {
+    "dir": "../templates/html",
+    "files": {
+      "email-signature.html": "signature_html",
+      "signatures/icon.fragment.html": "signature_html",
+      "signatures/text-only.fragment.html": "reply_html",
+      "signatures/mobile-plaintext.txt": "signature_text"
+    }
+  }
+}
