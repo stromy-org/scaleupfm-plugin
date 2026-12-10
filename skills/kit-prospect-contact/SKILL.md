@@ -1,8 +1,8 @@
 ---
 name: kit-prospect-contact
-description: "Build a verified contact card for one named person at a company: work email with a deliverability verdict, LinkedIn profile and current role, a confidence grade and the sources behind it, using the Toolkit `find_contact` tool. Use when asked for someone's email or contact details, 'how do I reach <name> at <company>', 'find the email of the CEO of <company>' once the person is named, or to check whether an address will deliver. One person per request. Not for building a list of many contacts, private or personal addresses, phone numbers, or writing and sending the outreach email itself."
+description: "Build a contact card for one named person at a company: work email checked by two independent sources, LinkedIn profile and current role, a confidence grade and the evidence behind it, and on request their latest LinkedIn posts, using the Toolkit `find_contact` and `get_linkedin_posts` tools. Use when asked for someone's email or contact details, 'how do I reach <name> at <company>', 'find the email of the CEO of <company>' once the person is named, to check whether an address will deliver, or 'what has <name> posted lately'. One person per request. Not for building a list of many contacts, phone numbers, or writing and sending the outreach email itself."
 metadata:
-  stromy-client-summary: "Find a decision-maker's verified work email and LinkedIn profile from a name and company, with a confidence grade and the sources behind it."
+  stromy-client-summary: "Find a decision-maker's work email, checked by two independent sources, with their LinkedIn profile and recent posts, a confidence grade and the evidence behind it."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
@@ -14,7 +14,7 @@ metadata:
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-# Contact card — one person, verified (MCP-hosted skill)
+# Contact card — one person, checked twice (MCP-hosted skill)
 
 This skill's full instructions are hosted on the `toolkit` MCP server. Do not hardcode workflow logic locally — always fetch the live version from the MCP.
 
