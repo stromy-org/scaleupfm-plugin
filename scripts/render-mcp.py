@@ -87,7 +87,7 @@ APPROVAL_MODES = {"auto", "prompt", "writes", "approve"}
 
 
 PACKAGE_TARGETS = frozenset(
-    {"openai", "codex", "claude", "cursor", "copilot", "vscode", "kiro", "gemini"}
+    {"openai", "codex", "claude", "cursor", "copilot", "vscode", "kiro", "antigravity", "gemini"}
 )
 
 
@@ -128,7 +128,7 @@ def parity_findings(servers: dict[str, dict]) -> tuple[list[str], list[str]]:
     """Claude/Codex capabilities match unless a non-empty exception explains why.
 
     Empty rosters remain valid (cost-conscious unpinning). `_consumed_by` may name
-    any package target (openai, codex, claude, cursor, copilot, vscode, kiro,
+    any package target (openai, codex, claude, cursor, copilot, vscode, kiro, antigravity,
     gemini). An OAuth connector lists every target, so Claude and Codex match.
     A plugin that still carries `_local_loopback_oauth` keeps its Codex-only
     opt-in (backward compatibility; retired by Invariant #13 of 2026-11-20).
