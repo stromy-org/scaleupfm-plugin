@@ -176,6 +176,23 @@ Same account, same setup, two places to use it: **claude.ai in a web browser** a
 appears in the other. Use whichever you prefer — the guides and worked examples look the
 same in both.
 
+## Using your plugin in Codex
+
+If you work in OpenAI's Codex, your plugin works there too. Codex shows your
+assistant each skill by its name only, so the surest way to reach a skill is to
+describe the task plainly or name the skill.
+
+If you would like Codex to also read each skill's short description when it
+picks one, add these two lines to Codex's settings file, `~/.codex/config.toml`
+(if a `[features]` line is already there, add only the second line under it):
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+This is optional: everything works without it.
+
 ## Troubleshooting — the two common snags
 
 ### "I updated, but Claude still shows the old version of my skills"
@@ -231,7 +248,7 @@ product isn't part of your setup, which is expected, not a fault.
 | Research Dutch government, policy or legislation | `nl-guide` |
 | Edit your website, brand or assets | `asset-guide` |
 | Generate branded images or short video | `media-guide` |
-| Run a hosted analysis, like stakeholder mapping | `wf-guide` |
+| Run a hosted analysis, like a stakeholder analysis | `wf-guide` |
 | Ask questions about Stromy itself | `org-guide` |
 
 You don't have to remember the names. Describe what you're after in plain words and Claude
