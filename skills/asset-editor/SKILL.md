@@ -1,8 +1,8 @@
 ---
 name: asset-editor
-description: "Draft, preview, and propose reviewed website or brand edits through the asset-broker MCP without direct GitHub access. Use when a client wants to add or edit their own website content (blog, case studies, intel, capabilities, images) or brand/charter data and have it land as a reviewed GitHub pull request with a truthful preview. Not for building or refreshing a whole brand (asset-brand-studio), building a new site (asset-website-studio), workspace folders (asset-workspace-setup), or orientation (asset-guide)."
+description: "Add pages, change layout, menu, styles, icons, images and UI text on your website, and edit your brand, through the asset-broker connector, with a real preview before anything goes live and a reviewed pull request behind every change. Use when a client wants a new page, a design change, a photo, a logo, a colour or tone-of-voice change, or to undo a published edit. Not for building or refreshing a whole brand (asset-brand-studio), building a new site (asset-website-studio), workspace folders (asset-workspace-setup), or orientation (asset-guide)."
 metadata:
-  stromy-client-summary: "Change your own website content or brand details and send it for review, with no code needed."
+  stromy-client-summary: "Change your website pages, images and text or your brand, with a preview before anything goes live."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
