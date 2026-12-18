@@ -1,6 +1,6 @@
 ---
 name: asset-guide
-description: "Product guide for editing your brand and website through the asset-broker connector — what each skill does, how a draft becomes a truthful preview and a reviewed pull request, and how to give feedback. Use whenever someone asks \"how do I edit my brand/website/logo/colours\", \"how do I give feedback\", \"how do I change my site content\", or any orientation question specifically about brand or website edits. For first-time install, switching on connectors, or a general \"how do I get started\", the `getting-started` skill is the entry point."
+description: "Product guide for editing your website and brand through the asset-broker connector, covering pages, layout, menu, styles, icons, images, UI text, logo, colours and tone, what each skill does, how a draft becomes a real preview and a reviewed pull request, and how to give feedback. Use whenever someone asks \"how do I edit my website, brand, logo or colours\", \"how do I add a page\", \"how do I give feedback\", or any orientation question about website or brand edits. For first-time install, switching on connectors, or a general \"how do I get started\", the `getting-started` skill is the entry point."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
