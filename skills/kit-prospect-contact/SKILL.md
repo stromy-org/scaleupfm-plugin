@@ -1,8 +1,8 @@
 ---
 name: kit-prospect-contact
-description: "Build a contact card for one named person at a company: work email checked by two independent sources, LinkedIn profile and current role, a confidence grade and the evidence behind it, and on request their latest LinkedIn posts, using the Toolkit `find_contact` and `get_linkedin_posts` tools. Use when asked for someone's email or contact details, 'how do I reach <name> at <company>', 'find the email of the CEO of <company>' once the person is named, to check whether an address will deliver, or 'what has <name> posted lately'. One person per request. Not for building a list of many contacts, phone numbers, or writing and sending the outreach email itself."
+description: "Build a contact card for one named person at a company: work email checked by two independent sources, LinkedIn profile and current role, a confidence grade and the evidence behind it, and on request their direct phone number or latest LinkedIn posts, using the Toolkit `find_contact` and `get_linkedin_posts` tools. Use when asked for someone's email, phone number or contact details, 'how do I reach <name> at <company>', 'find the email of the CEO of <company>' once the person is named, to check whether an address will deliver, or 'what has <name> posted lately'. One person per request. Not for building a list of many contacts, a company's switchboard or general number, or writing and sending the outreach email itself."
 metadata:
-  stromy-client-summary: "Find a decision-maker's work email, checked by two independent sources, with their LinkedIn profile and recent posts, a confidence grade and the evidence behind it."
+  stromy-client-summary: "Find a decision-maker's work email, checked by two independent sources, with their LinkedIn profile, recent posts and on request a direct phone number, a confidence grade and the evidence behind it."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
