@@ -8,7 +8,7 @@ schema_version: 1
 identity:
   name: scaleupfm
   display_name: ScaleUp Financial Management
-  version: 0.5.33
+  version: 0.5.34
   description: Claude Code plugin for ScaleUp Financial Management branded deliverables
   author:
     name: stromy-org
@@ -35,18 +35,19 @@ portable_capabilities:
       brand
     skills:
     - format-prepare-document
-    - format-html-hd
     - format-pptx
     - format-docx
     - format-pdf
-    - format-pdf-hd
     - format-xlsx
     - format-diagram
     - format-chart
     - format-motion
-    - format-video-hd
     - format-guide
     - format-i18n
+    - format-html-slide-deck
+    - format-branded-pdf
+    - format-explainer-video
+    - format-project-record
     mcp_servers:
     - stromy-format
   toolkit-workflows:
@@ -61,21 +62,22 @@ skills:
   - asset-editor
   - asset-feedback
   - format-prepare-document
-  - format-html-hd
   - format-pptx
   - format-docx
   - format-pdf
-  - format-pdf-hd
   - format-xlsx
   - format-diagram
   - format-chart
   - format-motion
-  - format-video-hd
   - format-guide
   - format-i18n
   - asset-guide
   - asset-workspace-setup
   - kit-prospect-contact
+  - format-html-slide-deck
+  - format-branded-pdf
+  - format-explainer-video
+  - format-project-record
   provider_extras:
   - skill: format-workspace-cowork
     providers:
@@ -83,12 +85,6 @@ skills:
     capability: cowork-workspace
     reason: Co-edits SharePoint workspace artifacts through workspace-scoped tools that exist only in
       a Cowork workspace session.
-  - skill: format-workspace-memory
-    providers:
-    - claude
-    capability: cowork-workspace
-    reason: Reads and writes the client's SharePoint workspace record through workspace-scoped tools that
-      exist only in a Cowork workspace session.
 marketplace:
   name: scaleupfm-marketplace
   repository: https://github.com/stromy-org/scaleupfm-marketplace
