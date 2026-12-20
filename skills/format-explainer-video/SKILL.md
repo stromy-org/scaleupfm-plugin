@@ -1,20 +1,20 @@
 ---
-name: format-workspace-memory
-description: "Load and maintain the project record in a client's SharePoint workspace — the shared, client-readable account of what a project is, what was decided, what is open, and what has been delivered. Use at the START of work on an existing project (so you continue instead of re-briefing), and again whenever a meaningful milestone, decision, client correction, risk, or delivery happens. Triggers on \"what's the status of this project\", \"pick up where we left off\", \"continue the campaign\", \"record that we agreed X\", \"log this decision\", \"update the project record\", or any request to resume or capture the state of ongoing client work. Not for fetching, editing or republishing a shared file (format-workspace-cowork)."
+name: format-explainer-video
+description: "Author a premium branded explainer video: a server-rendered MP4 that explains a brief, plan or report with animated titles, kinetic typography, process-flow diagrams, animated data (bars, KPI count-ups), image reveals, captions and optional voiceover or music. Use when someone wants an explainer or motion-graphics video, or supplied material turned into a branded video, even without saying 'video'. Storyboard-first and accuracy-gated: a cited shot list, then a brand-gated render with a per-scene review; content is never fabricated. Brand-required. Not for animating a deck, page or diagram into a clip (format-motion), generated AI footage, or an editable branded deck (format-pptx)."
 metadata:
-  stromy-client-summary: "Keep a shared record of a project so work picks up where it left off instead of re-briefing."
+  stromy-client-summary: "Produce a short branded explainer video with animated titles, visuals and optional voiceover."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
   Owner:       scripts/sync-mcp-skill-stubs.py (via sync-on-mcp-skill-change.yml)
-  Source:      MCPs/stromy-format-mcp/skills/format-workspace-memory/SKILL.md
+  Source:      MCPs/stromy-format-mcp/skills/format-explainer-video/SKILL.md
   This workflow pushes DIRECT to this repo's main — a local edit here will be
   overwritten or rejected non-fast-forward. Edit the source, push, then:
     gh workflow run sync-on-mcp-skill-change.yml -R stromy-org/stromy-org
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-# Workspace memory — the shared project record (MCP-hosted skill)
+# Explainer video: branded MP4 explainers (MCP-hosted skill)
 
 This skill's full instructions are hosted on the `stromy-format` MCP server. Do not hardcode workflow logic locally — always fetch the live version from the MCP.
 
@@ -37,13 +37,13 @@ Then stop and wait. Never fall back to a local or identically-named base skill, 
 ## Loading instructions
 
 1. Read the main skill instructions:
-   → call the `fs_read` tool on the `stromy-format` MCP with `path="skills/format-workspace-memory/SKILL.md"`.
+   → call the `fs_read` tool on the `stromy-format` MCP with `path="skills/format-explainer-video/SKILL.md"`.
 
    **Read it to the end.** `fs_read` returns one page at a time. If the result's `next_offset_chars` is not null — or the returned text ends in a `<<< PARTIAL READ … >>>` block — the body is incomplete: call `fs_read` again with `offset_chars` set to that value and concatenate, repeating until it comes back null. Do **not** start work on a partial skill body. Hard rules and anti-patterns often sit in the final third, and a partial read fails silently — it looks like a complete skill.
 
-2. Discover any other skill assets, then read on demand:
-   → call `fs_list` with `path="skills/format-workspace-memory"`,
-   → call `fs_read` with `path="skills/format-workspace-memory/<file>"`.
+2. Discover reference files (and any other skill assets), then read on demand:
+   → call `fs_list` with `path="skills/format-explainer-video"` (and `path="skills/format-explainer-video/references"`),
+   → call `fs_read` with `path="skills/format-explainer-video/references/<file>"`.
 
 Follow the instructions returned by the MCP exactly.
 

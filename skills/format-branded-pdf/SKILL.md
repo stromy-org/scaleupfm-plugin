@@ -1,20 +1,20 @@
 ---
-name: format-video-hd
-description: "Author a premium branded explainer VIDEO — a server-rendered MP4 with animated titles, kinetic typography, animated process-flow diagrams, animated data (bars, KPI count-ups), image reveals, captions, and optional voiceover or music. Storyboard-first and accuracy-gated: a scene-by-scene shot list with citations, then a brand-gated render with a per-scene visual review. Brand-required. Use when someone wants a video, explainer, motion-graphics video, or a brief, plan, or report turned into a branded video — even without saying 'video'. Content stays accurate, never fabricated. Not for an HTML-to-MP4 deck/PDF clip (format-motion), generative AI footage (video-production), or an editable branded deck (format-pptx)."
+name: format-branded-pdf
+description: "Create a polished, paginated PDF in the signed-in client's brand: a proposal, executive brief, report, one-pager, brand book, policy report, case study or white paper. Use when someone asks for a branded, high-quality or magazine-style PDF, or any polished client-facing paginated output. By default it writes a typed document spec rendered by `render(format=\"pdf\")` in the brand's page master behind the brand gate; authored HTML stays possible as an `html` block for art direction. Not for filling forms, extracting text, merging or splitting PDFs, or a plain unbranded PDF (use format-pdf), nor an editable Word file (use format-docx), nor for structuring a multi-section document with no agreed outline yet (start with format-prepare-document)."
 metadata:
-  stromy-client-summary: "Produce a short branded explainer video with animated titles, visuals and optional voiceover."
+  stromy-client-summary: "Produce a polished, on-brand PDF such as a proposal, report or one-pager, ready to send."
 ---
 <!--
   GENERATED FILE — DO NOT EDIT.
   Owner:       scripts/sync-mcp-skill-stubs.py (via sync-on-mcp-skill-change.yml)
-  Source:      MCPs/stromy-format-mcp/skills/format-video-hd/SKILL.md
+  Source:      MCPs/stromy-format-mcp/skills/format-branded-pdf/SKILL.md
   This workflow pushes DIRECT to this repo's main — a local edit here will be
   overwritten or rejected non-fast-forward. Edit the source, push, then:
     gh workflow run sync-on-mcp-skill-change.yml -R stromy-org/stromy-org
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-# Video-HD: Branded Explainer Videos (MCP-hosted skill)
+# Branded PDF: high-fidelity paginated PDFs in the client's brand (MCP-hosted skill)
 
 This skill's full instructions are hosted on the `stromy-format` MCP server. Do not hardcode workflow logic locally — always fetch the live version from the MCP.
 
@@ -37,13 +37,13 @@ Then stop and wait. Never fall back to a local or identically-named base skill, 
 ## Loading instructions
 
 1. Read the main skill instructions:
-   → call the `fs_read` tool on the `stromy-format` MCP with `path="skills/format-video-hd/SKILL.md"`.
+   → call the `fs_read` tool on the `stromy-format` MCP with `path="skills/format-branded-pdf/SKILL.md"`.
 
    **Read it to the end.** `fs_read` returns one page at a time. If the result's `next_offset_chars` is not null — or the returned text ends in a `<<< PARTIAL READ … >>>` block — the body is incomplete: call `fs_read` again with `offset_chars` set to that value and concatenate, repeating until it comes back null. Do **not** start work on a partial skill body. Hard rules and anti-patterns often sit in the final third, and a partial read fails silently — it looks like a complete skill.
 
 2. Discover reference files (and any other skill assets), then read on demand:
-   → call `fs_list` with `path="skills/format-video-hd"` (and `path="skills/format-video-hd/references"`),
-   → call `fs_read` with `path="skills/format-video-hd/references/<file>"`.
+   → call `fs_list` with `path="skills/format-branded-pdf"` (and `path="skills/format-branded-pdf/references"`),
+   → call `fs_read` with `path="skills/format-branded-pdf/references/<file>"`.
 
 Follow the instructions returned by the MCP exactly.
 
