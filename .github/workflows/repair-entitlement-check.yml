@@ -20,6 +20,6 @@ permissions:
 
 jobs:
   repair:
-    uses: stromy-org/plugin-contract-check/.github/workflows/repair-entitlement-check.yml@d817ad293df6e5e8b4a98449d5131109bb4f7695
+    uses: stromy-org/plugin-contract-check/.github/workflows/repair-entitlement-check.yml@01005ff0c5d5b47c4a03c59d17e9da330dad742d
     with:
-      verifier_sha: d817ad293df6e5e8b4a98449d5131109bb4f7695
+      verifier_sha: 01005ff0c5d5b47c4a03c59d17e9da330dad742d
