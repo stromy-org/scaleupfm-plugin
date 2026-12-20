@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 3,
+  "destination": {
+    "tenant": "stromy",
+    "sharepoint": {
+      "site": "stromy.sharepoint.com:/sites/starttoscale-collab",
+      "base_path": "",
+      "link_mode": "webUrl"
+    }
+  },
+  "structure": {
+    "levels": [
+      {
+        "key": "client",
+        "label": "Client",
+        "naming": "title",
+        "required": true
+      },
+      {
+        "key": "project",
+        "label": "Project",
+        "naming": "title",
+        "required": true
+      }
+    ],
+    "stages": {
+      "intake": "01 Intake",
+      "working": "02 Working",
+      "deliverables": "03 Deliverables"
+    },
+    "default_stage": "working"
+  },
+  "context_bundle": [
+    "brand_context.json",
+    "company_context.json"
+  ]
+}
