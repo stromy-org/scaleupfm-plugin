@@ -1,6 +1,6 @@
 ---
 name: format-pdf
-description: "Work with PDFs: extract text and tables, merge or split documents, fill in fillable forms, and make a simple unbranded PDF from data or plain text. Use when a PDF form needs filling, or a PDF must be read, searched, split, merged, analysed or generated programmatically. Not for a branded or client-facing PDF deliverable: use format-pdf-hd, which designs HTML first and renders it behind a brand gate."
+description: "Work with PDFs: extract text and tables, merge or split documents, fill in fillable forms, and make a simple unbranded PDF from data or plain text. Use when a PDF form needs filling, or a PDF must be read, searched, split, merged, analysed or generated programmatically. Not for a branded or client-facing PDF deliverable: use format-branded-pdf, which designs HTML first and renders it behind a brand gate."
 metadata:
   stromy-client-summary: "Work with existing PDF files: pull out text and tables, merge, split, or fill in forms."
 ---
