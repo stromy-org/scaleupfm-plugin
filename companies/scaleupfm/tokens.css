@@ -355,3 +355,18 @@
   --color-text: var(--brand-text);
   --color-text-light: var(--brand-text-light);
 }
+
+/* style tokens: generated from style_profile by brand_compile.py, never edited here */
+:root {
+  --style-radius-sm: 1.5px;
+  --style-radius-md: 3px;
+  --style-radius-lg: 8px;
+  --style-rule-weight: 1px;
+  --style-rule-style: solid;
+  --style-space-step: 12px;
+  --style-type-scale: 1.25;
+  --style-heading-weight: 700;
+  --style-heading-case: uppercase;
+  --style-heading-tracking: 0.02em;
+  --style-shadow: none;
+}
