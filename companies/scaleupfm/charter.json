@@ -7,15 +7,7 @@
     "tagline_nl": "Start to Scale",
     "tagline_en": "Start to Scale",
     "industry": "Financial advisory · fractional CFO",
-    "founder": "Wilgert Hart",
-    "founderTitle": "Managing Partner",
-    "geography": "Netherlands, international touchpoints",
-    "primaryLanguage": "nl",
-    "supportLanguages": [
-      "en"
-    ],
     "domain": "scaleupfm.com",
-    "backers": "Duke Strategies (Ingo Heijnen, Ariën Stuijt — silent partners)",
     "archetype": {
       "primary": "Sage",
       "secondary": "Caregiver"
@@ -55,7 +47,6 @@
     },
     "name": "ScaleUp Financial Management",
     "tagline": "Start to Scale",
-    "headline_nl": "Van risico naar regie. Van intuïtie naar inzicht. Van start-up naar serieuze scale-up.",
     "retiredTaglines": [
       "Finance die met je meegroeit.",
       "Finance that scales with you."
@@ -65,10 +56,6 @@
       "Start2Scale"
     ],
     "workingNameNote": "Working name since 2026-10-13; the slug moved from starttoscale to scaleupfm on 2026-10-21 (PRJ-PLAN-026 C2b, operator decision). Revisable until go-live.",
-    "domainAliases": [
-      "scaleupfm.com",
-      "scaleupfm.eu"
-    ],
     "domainNote": "Planned; not registered yet (ORG-PLAN-336 C9). Mailbox not live until then.",
     "reviewDecisions_2026_10_13": {
       "name": "ScaleUp Financial Management (working)",
@@ -82,18 +69,6 @@
     }
   },
   "brand": {
-    "archetype": "Sage / Caregiver",
-    "essence": "Senior CFO leadership that builds the finance function a scale-up needs: compliant, in control and optimised for growth.",
-    "positioning": "ScaleUp Financial Management is the senior finance partner that takes a growing company from informal bookkeeping to a professional finance function, one stage at a time: op orde, in control, meer inzicht, beter schaalbaar. Diagnosis, roadmap, hands-on implementation and ongoing operation, led by Wilgert Hart with nearly 30 years of senior finance leadership and backed by a network of finance professionals.",
-    "audience": "Owners and boards of NL-based start-ups making the scale-up transition (€1M–€20M revenue, growing fast, finance still informal).",
-    "personality": [
-      "Senior",
-      "Calm",
-      "Structured",
-      "Pragmatic",
-      "Trustworthy"
-    ],
-    "toneOfVoice": "Plain Dutch. No jargon, no false urgency. Speaks like a senior CFO at a board table: direct, honest about what's broken, confident about how to fix it.",
     "stages": [
       {
         "n": 1,
@@ -231,19 +206,6 @@
     "stackedWhitePng": "logos/logo_stacked_white.png",
     "symbolMono": "logos/symbol_mono.svg"
   },
-  "favicons": {
-    "svg": "logos/favicon.svg",
-    "maskIcon": "logos/mask-icon.svg",
-    "ico": "logos/favicon.ico",
-    "png16": "logos/favicon-16.png",
-    "png32": "logos/favicon-32.png",
-    "png48": "logos/favicon-48.png",
-    "png180": "logos/apple-touch-icon.png",
-    "png192": "logos/favicon-192.png",
-    "png512": "logos/favicon-512.png",
-    "appleTouch": "logos/apple-touch-icon.png",
-    "_note": "favicon.svg adapts to the browser theme; every raster is rendered from icon_dark.svg (the F1 tile)."
-  },
   "images": {
     "themes": [
       {
@@ -315,7 +277,6 @@
         "rationale": "The great spans: a finance function built to carry growth."
       }
     ],
-    "manifest": "images/manifest.json",
     "catalog": [],
     "overlay": {
       "color": "primary",
@@ -366,8 +327,7 @@
     "slideMargin": "40pt",
     "titleMargin": "30pt",
     "contentMargin": "20pt",
-    "aspectRatio": "16:9",
-    "defaultTheme": "light"
+    "aspectRatio": "16:9"
   },
   "video": {
     "resolution": "1920x1080",
@@ -602,7 +562,6 @@
     }
   },
   "pptxAssets": {
-    "manifest": "pptx-assets/manifest.json",
     "gradients": [
       "pptx-assets/gradients/navy-hero.png",
       "pptx-assets/gradients/paper-soft.png",
@@ -618,7 +577,6 @@
     "overlays": [],
     "_note": "Regenerated 2026-07-04 off Amber Ascent (Step Rail + Archivo). Per-image navy-tint overlays are no longer pre-baked — image styling is downstream via expression.treatments + render-MCP runtime compositing (images.overlay = primary @55%), per ORG-PLAN-045. Full list in pptx-assets/manifest.json."
   },
-  "boilerplate": "boilerplate.json",
   "identity": {
     "archetype": {
       "primary": "sage",
