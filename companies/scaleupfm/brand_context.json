@@ -580,6 +580,14 @@
           }
         }
       }
+    },
+    "typography": {
+      "smallTitle": {
+        "face": "Archivo",
+        "case": "upper",
+        "tracking": "0.2em",
+        "marker": "none"
+      }
     }
   },
   "surfaceExpression": {
@@ -2673,6 +2681,6 @@
       "photo"
     ],
     "images_count": 31,
-    "sha256": "9536379e458d92afd60c652c3f4e548f7625ece0e67c4aeba4ae2e5997eb7310"
+    "sha256": "95a405215bafc5da91f70d7353edd34bd23c231d952f0c403c7e0cb705cfec23"
   }
 }
