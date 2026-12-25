@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "version": "1.0",
   "generatedFrom": {
-    "charterSha": "78c1b69299d4e45a1cf74da465306b5647228cd82500c7ec94e0e2574e55846f",
+    "charterSha": "953baf7d0f3a44b293a8038d0ccbf53a3abb693fd9671fe03addeba76a4331ef",
     "compiler": "1.0"
   },
   "tier": "producer",
@@ -2680,6 +2680,6 @@
       "photo"
     ],
     "images_count": 31,
-    "sha256": "a8e4b283ace5d1316a834b146567d5543b3799da50ae19ead5c72581311254cc"
+    "sha256": "37fcff5bf11d75d75d55608fc2d3a4c3c7a5dfc5b4a9ed178d924a68e7de3257"
   }
 }

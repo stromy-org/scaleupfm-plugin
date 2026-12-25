@@ -1,0 +1,32 @@
+{
+  "display_name": "ScaleUp Financial Management",
+  "colors": {
+    "primary": "#0a1f3d",
+    "accent": "#b47e30",
+    "ink": "#0a1f3d",
+    "surface": "#faf8f3",
+    "muted": "#6b7280"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Archivo",
+      "fallback": "Helvetica Neue, Arial, sans-serif"
+    },
+    "body": {
+      "family": "Archivo",
+      "fallback": "Segoe UI, Arial, Helvetica, sans-serif"
+    }
+  },
+  "logo": {
+    "light": {
+      "sha256": "666f71ebc6b9ca5e96bfc93b7ad793c5d6bd08e57a7ee7497a21a6bc9d94857d",
+      "format": "svg"
+    },
+    "dark": {
+      "sha256": "3e384ec8bf00fc18d254faf1558f3b0717efdce7e82c03b6f4a66bfb16987692",
+      "format": "svg"
+    }
+  },
+  "radius": 3,
+  "accentDevice": "none"
+}

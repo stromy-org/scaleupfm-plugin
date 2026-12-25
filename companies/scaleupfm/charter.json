@@ -1263,5 +1263,9 @@
         "marker": "none"
       }
     }
-  }
+  },
+  "decidedDefault": [
+    {"token": "--text-caption", "reason": "The type scale in guidelines.md sets captions at 12px."},
+    {"token": "--text-overline", "reason": "The type scale in guidelines.md sets overlines at 11px."}
+  ]
 }
