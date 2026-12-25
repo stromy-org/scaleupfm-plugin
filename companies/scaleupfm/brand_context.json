@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "version": "1.0",
   "generatedFrom": {
-    "charterSha": "8c81437974cfe0739ad657b4ba18afaba70b48ae7164e2c93bbc81c1d4e53425",
+    "charterSha": "78c1b69299d4e45a1cf74da465306b5647228cd82500c7ec94e0e2574e55846f",
     "compiler": "1.0"
   },
   "tier": "producer",
@@ -701,7 +701,6 @@
     "titleMargin": "30pt",
     "contentMargin": "20pt",
     "aspectRatio": "16:9",
-    "defaultTheme": "light",
     "headingThreshold": 24,
     "accentCycleColors": [
       "accent",
@@ -2681,6 +2680,6 @@
       "photo"
     ],
     "images_count": 31,
-    "sha256": "95a405215bafc5da91f70d7353edd34bd23c231d952f0c403c7e0cb705cfec23"
+    "sha256": "a8e4b283ace5d1316a834b146567d5543b3799da50ae19ead5c72581311254cc"
   }
 }
