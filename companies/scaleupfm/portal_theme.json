@@ -2,6 +2,7 @@
   "display_name": "ScaleUp Financial Management",
   "colors": {
     "primary": "#0a1f3d",
+    "accent": "#b47e30",
     "ink": "#0a1f3d",
     "surface": "#faf8f3",
     "muted": "#6b7280"
