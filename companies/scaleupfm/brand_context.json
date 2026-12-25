@@ -263,6 +263,13 @@
     "requiredMotifs": [
       "step-ascent"
     ],
+    "authoredMotifs": [
+      "Step Rail (four ascending bars) on all deliverable covers (small, left-aligned over section title in decks; as hero accent below the NL tagline on web).",
+      "Navy-90 / amber-10 thin-line divider as section rule on web and documents.",
+      "Warm Paper (#FAF8F3) as the default background surface on all light-mode deliverables.",
+      "White wordmark variant on all navy or image-overlay surfaces.",
+      "55% navy tint overlay on all hero and cover photograph treatments."
+    ],
     "visual_grammar": {
       "backgrounds": {
         "status": "approved",
@@ -2666,6 +2673,6 @@
       "photo"
     ],
     "images_count": 31,
-    "sha256": "d772aedef8a67306dfddeac2f500847d0abdd14abdc812a33313505251f7c084"
+    "sha256": "9536379e458d92afd60c652c3f4e548f7625ece0e67c4aeba4ae2e5997eb7310"
   }
 }
