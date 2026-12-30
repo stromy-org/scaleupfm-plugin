@@ -22,27 +22,6 @@ description: >
   Hand-authored skill? Set `_local: true` in frontmatter instead.
 -->
 
-<!--
-Client-facing enablement doc — "Day 0" setup, distinct from the per-product guides.
-Rendered into each client's SharePoint Training/ pack by the training-pack skill (C5),
-alongside getting-started-core and the guides. Registered in coverage.md as the
-`setup` topic; backed by briefs/getting-set-up.md (C8).
-
-DUAL SURFACE — this file is BOTH the authored Day-0 doc AND the canonical source of the
-`getting-started` local skill mirrored into every client plugin (`sync-manifest.json`
-`local-skill-mirrors`). There is deliberately no second copy: edit here, then run
-`./scripts/sync.sh local-skills`. It is a LOCAL skill, never MCP-hosted, because its whole
-job is to still work when no connector is switched on — the failure mode it exists to fix.
-
-AUDIENCE: the client, not the operator. Keep it plain-language and sensitivity-clean —
-no client names, secrets, pricing, internal paths, or methodology detail; it ships to
-every client. Like the `/` and `+` invocation UX, the install/settings UI is NOT
-documented anywhere in-repo — every UI step here is grounded on LIVE CAPTURE of the real
-app (see docs/enablement/media/setup/) plus operator confirmation. Never cite a repo path
-for a UI step. Media anchors <!-- media: setup/... --> mark where the captured screenshot
-is embedded at pack render time.
--->
-
 # Getting set up — install, connect, and a fix for the two things that trip people up
 
 This is the "Day 0" walkthrough: get your Stromy plugin installed, switch on the tools
@@ -51,7 +30,7 @@ everyone hits at least once — a plugin that looks out of date, and a tool that
 connected but won't run — so you can clear them yourself in under a minute.
 
 You do this once per device. After that your setup travels with you into every
-conversation (see *Getting started* for how that works).
+conversation (your handbook's *Getting started* chapter explains how).
 
 ## Before you start
 
@@ -114,7 +93,7 @@ That last step is the one people miss — see *Troubleshooting* below.
 
 Start a fresh chat and type **`/`** in the message box. You should see your skills, and
 in the list each skill is **grouped under your plugin's name**. If you see them, you're
-done — head to *Getting started* to learn how to actually work with them.
+done — your handbook's *Getting started* chapter, or the guide for your product (see *Where to go next* below), shows how to work with them.
 
 Or just ask: **"Describe my workspace."** Claude will list the plugin and skills it can see
 and which connectors are on for the chat — the same check, in one sentence, and a good habit
@@ -124,7 +103,7 @@ to keep (see *Seeing what's inside your plugin* below).
 
 There are two ways to run a skill (the `/` menu you just used, and the `+` menu →
 **Plugins**), but most of the time you'll simply describe what you want and let Claude
-pick — that's covered in *Getting started*.
+pick — your handbook's *Getting started* chapter covers it.
 
 ## Seeing what's inside your plugin — your skills and tools
 
@@ -246,9 +225,13 @@ product isn't part of your setup, which is expected, not a fault.
 |---|---|
 | Make a document, deck, PDF, chart or video | `format-guide` |
 | Research Dutch government, policy or legislation | `nl-guide` |
+| Research Australian government, parliament or public spending | `au-guide` |
+| Research EU law, legislative files, votes, lobbying or funding | `eu-guide` |
+| Ask about your engagement's intelligence, or get its brief | `intel-guide` |
 | Edit your website, brand or assets | `asset-guide` |
 | Generate branded images or short video | `media-guide` |
 | Run a hosted analysis, like a stakeholder analysis | `wf-guide` |
+| Write a proposal or research the web | `kit-guide` |
 | Ask questions about Stromy itself | `org-guide` |
 
 You don't have to remember the names. Describe what you're after in plain words and Claude
@@ -270,5 +253,6 @@ Beyond that, your Stromy contact is always the human backstop.
 
 ---
 
-*Next: read **Getting started** for how your setup travels with you and the everyday way
-of working, then your product guides for what each set of skills can do.*
+*Next: your handbook's **Getting started** chapter covers how your setup travels with you and
+the everyday way of working; the guide for each product (table above) covers what its skills
+can do.*
