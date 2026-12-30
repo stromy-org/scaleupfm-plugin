@@ -7,9 +7,9 @@
     "toolkit",
     "toolkit-mcp"
   ],
-  "generated_at": "2026-11-30T05:22:39Z",
-  "parent_sha": "4ff0c5de09d9fa4061f82798edf525824785d4fc",
+  "generated_at": "2026-12-30T16:59:02Z",
+  "parent_sha": "1c7b43a4625a3cbf7acf2525f1e83b4601a38970",
   "repo": "stromy-org/scaleupfm-plugin",
   "schema": 1,
-  "seq": 4
+  "seq": 5
 }
